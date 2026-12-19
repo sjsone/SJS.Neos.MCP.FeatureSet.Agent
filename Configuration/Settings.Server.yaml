@@ -22,13 +22,9 @@ SJS:
               options:
                 scenarios:
                   create-blog-post:
-                    file: 'resource://SJS.Neos.MCP.FeatureSet.Agent/Private/Scenarios/create-blog-post.md'
-                    title: 'Create a Blog Post'
-                    description: 'Create a new blog posting document with content from a URL or description'
-                  audit-and-fix-seo:
-                    file: 'resource://SJS.Neos.MCP.FeatureSet.Agent/Private/Scenarios/audit-and-fix-seo.md'
-                    title: 'Audit & Fix SEO'
-                    description: 'Find pages with missing metadata and fix them using update_content'
+                    file: "resource://SJS.Neos.MCP.FeatureSet.Agent/Private/Scenarios/create-blog-post.md"
+                    title: "Create a Blog Post"
+                    description: "Create a new blog posting document with content from a URL or description"
                   create-landing-page:
                     file: 'resource://SJS.Neos.MCP.FeatureSet.Agent/Private/Scenarios/create-landing-page.md'
                     title: 'Create a Landing Page'

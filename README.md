@@ -7,7 +7,6 @@ documentation, content analysis, and curated workflow scenarios.
 
 - **Knowledge** — Lazy-load context docs, site landscape exploration, constraint
   checking, and example harvesting.
-- **Analysis** — SEO audits and content pattern discovery.
 - **Scenarios** — Curated multi-shot examples showing correct tool call sequences
   for common CMS tasks.
 
@@ -26,7 +25,6 @@ documentation, content analysis, and curated workflow scenarios.
 
 | Tool | Purpose |
 | ------ | --------- |
-| `audit_seo` | Find pages with missing SEO metadata |
 | `find_content_patterns` | Analyze how a NodeType is used across the site |
 
 ### Scenarios (`scenario_*`)
