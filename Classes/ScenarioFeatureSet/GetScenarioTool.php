@@ -28,7 +28,8 @@ class GetScenarioTool extends AbstractKnowledgeTool implements ToolConstructor
                 . 'tool call sequence for a specific task. Use list_scenarios to see what is available.',
             inputSchema: new ObjectSchema(properties: [
                 'name' => (new StringSchema(
-                    description: 'The scenario name, e.g. "create-blog-post"'
+                    description: 'The scenario name, e.g. "create-blog-post"',
+                    enum: [],
                 ))->required(),
             ]),
             annotations: new Annotations(
@@ -45,6 +46,7 @@ class GetScenarioTool extends AbstractKnowledgeTool implements ToolConstructor
     public function setCatalog(array $catalog): void
     {
         $this->catalog = $catalog;
+        $this->setArgumentEnum('name', \array_keys($catalog));
     }
 
     /**
