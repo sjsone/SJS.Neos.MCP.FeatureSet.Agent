@@ -14,6 +14,7 @@ use SJS\Flow\MCP\Domain\Connection\ServerContext;
 use SJS\Flow\MCP\Domain\MCP\Tool;
 use SJS\Flow\MCP\Domain\MCP\Tool\Annotations;
 use SJS\Flow\MCP\Domain\MCP\Tool\Content;
+use SJS\Flow\MCP\Domain\MCP\Tool\Input;
 use SJS\Flow\MCP\Domain\MCP\ToolConstructor;
 use SJS\Flow\MCP\FeatureSet\FeatureSetInterface;
 use SJS\Flow\MCP\JsonSchema\IntegerSchema;
@@ -58,7 +59,7 @@ class GetSiteLandscapeTool extends Tool implements ToolConstructor
      */
     public function run(ServerContext $serverContext, array $input): Content
     {
-        $maxChildren = $input['maxChildren'] ?? self::DEFAULT_MAX_CHILDREN;
+        $maxChildren = Input::integer($input['maxChildren'] ?? self::DEFAULT_MAX_CHILDREN, 'maxChildren');
         if ($maxChildren <= 0) {
             $maxChildren = PHP_INT_MAX;
         }
@@ -89,20 +90,18 @@ class GetSiteLandscapeTool extends Tool implements ToolConstructor
                 // Get the first occupied DSP to find a representative node
                 foreach ($aggregate->occupiedDimensionSpacePoints as $dsp) {
                     $node = $aggregate->getNodeByOccupiedDimensionSpacePoint($dsp);
-                    if ($node !== null) {
-                        $nodeType = $nodeTypeManager->getNodeType($node->nodeTypeName);
-                        $nodesById[$aggId] = ['node' => $node, 'nodeType' => $nodeType];
+                    $nodeType = $nodeTypeManager->getNodeType($node->nodeTypeName);
+                    $nodesById[$aggId] = ['node' => $node, 'nodeType' => $nodeType];
 
-                        // Find parent
-                        $subgraph = $graph->getSubgraph(
-                            $node->dimensionSpacePoint,
-                            VisibilityConstraints::default()
-                        );
-                        $parentNode = $subgraph->findParentNode($aggregate->nodeAggregateId);
-                        $parentMap[$aggId] = $parentNode !== null ? (string) $parentNode->aggregateId : null;
+                    // Find parent
+                    $subgraph = $graph->getSubgraph(
+                        $node->dimensionSpacePoint,
+                        VisibilityConstraints::default()
+                    );
+                    $parentNode = $subgraph->findParentNode($aggregate->nodeAggregateId);
+                    $parentMap[$aggId] = $parentNode !== null ? (string) $parentNode->aggregateId : null;
 
-                        break;
-                    }
+                    break;
                 }
             }
         }

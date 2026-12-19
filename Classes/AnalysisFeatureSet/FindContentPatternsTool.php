@@ -17,6 +17,7 @@ use SJS\Flow\MCP\Domain\Connection\ServerContext;
 use SJS\Flow\MCP\Domain\MCP\Tool;
 use SJS\Flow\MCP\Domain\MCP\Tool\Annotations;
 use SJS\Flow\MCP\Domain\MCP\Tool\Content;
+use SJS\Flow\MCP\Domain\MCP\Tool\Input;
 use SJS\Flow\MCP\Domain\MCP\ToolConstructor;
 use SJS\Flow\MCP\FeatureSet\FeatureSetInterface;
 use SJS\Flow\MCP\JsonSchema\ObjectSchema;
@@ -59,6 +60,8 @@ class FindContentPatternsTool extends Tool implements ToolConstructor
      */
     public function run(ServerContext $serverContext, array $input): Content
     {
+        $input['nodeType'] = Input::string($input['nodeType'] ?? null, 'nodeType');
+
         $nodeTypeName = NodeTypeName::fromString($input['nodeType']);
 
         $contentRepository = $this->getContentRepository($serverContext);
@@ -111,7 +114,7 @@ class FindContentPatternsTool extends Tool implements ToolConstructor
 
     /**
      * @param array<string, int> $parentTypes
-     * @param array<string, array<string, int>> $propertyValues
+     * @param array<string, array<int|string, int>> $propertyValues
      */
     private function analyzeSubtree(
         \Neos\ContentRepository\Core\Projection\ContentGraph\Subtree $subtree,
@@ -142,7 +145,7 @@ class FindContentPatternsTool extends Tool implements ToolConstructor
                 if (!isset($propertyValues[$propName])) {
                     $propertyValues[$propName] = [];
                 }
-                $stringValue = \is_string($propValue) ? $propValue : \json_encode($propValue);
+                $stringValue = \is_string($propValue) ? $propValue : \json_encode($propValue, JSON_THROW_ON_ERROR);
                 if (\is_string($propValue) && \strlen($propValue) > 80) {
                     $stringValue = \substr($propValue, 0, 80) . '...';
                 }

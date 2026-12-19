@@ -15,6 +15,7 @@ use SJS\Flow\MCP\Domain\MCP\ToolConstructor;
 use SJS\Flow\MCP\Domain\MCP\Tool\Annotations;
 use SJS\Flow\MCP\FeatureSet\FeatureSetInterface;
 use SJS\Flow\MCP\Domain\MCP\Tool\Content;
+use SJS\Flow\MCP\Domain\MCP\Tool\Input;
 use SJS\Flow\MCP\JsonSchema\ObjectSchema;
 use SJS\Flow\MCP\JsonSchema\StringSchema;
 use SJS\Neos\MCP\FeatureSet\CR\Trait\ContentRepositoryTool;
@@ -77,9 +78,11 @@ class GetAvailableChildrenTool extends Tool implements ToolConstructor
         $allowedTypes = [];
         if ($parentNodeType !== null) {
             $nodeTypeConfig = $parentNodeType->getFullConfiguration();
-            $childNodes = $nodeTypeConfig['childNodes'] ?? [];
+            $childNodes = Input::object($nodeTypeConfig['childNodes'] ?? [], 'childNodes');
             foreach ($childNodes as $childNodeName => $childNodeConfig) {
-                $constraints = $childNodeConfig['constraints']['nodeTypes'] ?? [];
+                $childNodeConfig = Input::object($childNodeConfig, 'child node configuration');
+                $constraintConfig = Input::object($childNodeConfig['constraints'] ?? [], 'child node constraints');
+                $constraints = Input::object($constraintConfig['nodeTypes'] ?? [], 'node type constraints');
                 foreach ($constraints as $constraint => $allowed) {
                     // Constraints map NodeType names to allow/deny booleans
                     if ($allowed) {

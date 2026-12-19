@@ -19,6 +19,7 @@ use SJS\Flow\MCP\Domain\Connection\ServerContext;
 use SJS\Flow\MCP\Domain\MCP\Tool;
 use SJS\Flow\MCP\Domain\MCP\Tool\Annotations;
 use SJS\Flow\MCP\Domain\MCP\Tool\Content;
+use SJS\Flow\MCP\Domain\MCP\Tool\Input;
 use SJS\Flow\MCP\JsonSchema\IntegerSchema;
 use SJS\Flow\MCP\JsonSchema\ObjectSchema;
 use SJS\Flow\MCP\JsonSchema\StringSchema;
@@ -67,8 +68,10 @@ class FindSimilarContentTool extends Tool implements ToolConstructor
      */
     public function run(ServerContext $serverContext, array $input): Content
     {
+        $input['nodeType'] = Input::string($input['nodeType'] ?? null, 'nodeType');
+
         $nodeTypeName = NodeTypeName::fromString($input['nodeType']);
-        $limit = max(1, $input['limit'] ?? self::DEFAULT_LIMIT);
+        $limit = max(1, Input::integer($input['limit'] ?? self::DEFAULT_LIMIT, 'limit'));
 
         $contentRepository = $this->getContentRepository($serverContext);
         $graph = $contentRepository->getContentGraph(WorkspaceName::forLive());
@@ -108,7 +111,7 @@ class FindSimilarContentTool extends Tool implements ToolConstructor
             }
         }
 
-        return Content::structuredWithFallback($results);
+        return Content::structuredWithFallback(['nodes' => $results]);
     }
 
     /**

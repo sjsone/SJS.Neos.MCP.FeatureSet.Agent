@@ -7,6 +7,7 @@ namespace SJS\Neos\MCP\FeatureSet\Agent\KnowledgeFeatureSet;
 use SJS\Flow\MCP\Domain\Connection\ServerContext;
 use SJS\Flow\MCP\Domain\MCP\Tool\Annotations;
 use SJS\Flow\MCP\Domain\MCP\Tool\Content;
+use SJS\Flow\MCP\Domain\MCP\Tool\Input;
 use SJS\Flow\MCP\Domain\MCP\ToolConstructor;
 use SJS\Flow\MCP\FeatureSet\FeatureSetInterface;
 use SJS\Flow\MCP\JsonSchema\ObjectSchema;
@@ -29,7 +30,7 @@ class GetContextTool extends AbstractKnowledgeTool implements ToolConstructor
             );
         }
 
-        $this->topics = $files;
+        $this->topics = Input::stringMap($files, 'knowledge files');
 
         $topicNames = \array_keys($this->topics);
 
@@ -61,7 +62,7 @@ class GetContextTool extends AbstractKnowledgeTool implements ToolConstructor
      */
     public function run(ServerContext $serverContext, array $input): Content
     {
-        $topic = $input['topic'] ?? '';
+        $topic = Input::string($input['topic'] ?? '', 'topic');
 
         if (!\array_key_exists($topic, $this->topics)) {
             $valid = \implode(', ', \array_keys($this->topics));
