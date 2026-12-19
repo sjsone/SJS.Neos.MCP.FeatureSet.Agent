@@ -19,7 +19,7 @@ class ScenarioFeatureSet extends AbstractFeatureSet
 
         // Configure scenario tools with catalog from options
         $scenarios = $this->options['scenarios'] ?? [];
-        if (\is_array($scenarios) && \count($scenarios) > 0) {
+        if (\is_array($scenarios)) {
             $listTool->setCatalog($scenarios);
             $getTool->setCatalog($scenarios);
         }
