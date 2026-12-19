@@ -16,9 +16,9 @@ class KnowledgeFeatureSet extends AbstractFeatureSet
 {
     public function initialize(): void
     {
-        $this->addTool(GetContextTool::class);
-        $this->addTool(GetSiteLandscapeTool::class);
-        $this->addTool(GetAvailableChildrenTool::class);
-        $this->addTool(FindSimilarContentTool::class);
+        $this->addToolAndReturnNewInstance(GetContextTool::class);
+        $this->addToolAndReturnNewInstance(GetSiteLandscapeTool::class);
+        $this->addToolAndReturnNewInstance(GetAvailableChildrenTool::class);
+        $this->addToolAndReturnNewInstance(FindSimilarContentTool::class);
     }
 }

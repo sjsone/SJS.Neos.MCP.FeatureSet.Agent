@@ -14,8 +14,8 @@ class ScenarioFeatureSet extends AbstractFeatureSet
 {
     public function initialize(): void
     {
-        $listTool = $this->addTool(ListScenariosTool::class);
-        $getTool = $this->addTool(GetScenarioTool::class);
+        $listTool = $this->addToolAndReturnNewInstance(ListScenariosTool::class);
+        $getTool = $this->addToolAndReturnNewInstance(GetScenarioTool::class);
 
         // Configure scenario tools with catalog from options
         $scenarios = $this->options['scenarios'] ?? [];

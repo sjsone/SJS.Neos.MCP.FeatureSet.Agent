@@ -13,6 +13,6 @@ class AnalysisFeatureSet extends AbstractFeatureSet
 {
     public function initialize(): void
     {
-        $this->addTool(FindContentPatternsTool::class);
+        $this->addToolAndReturnNewInstance(FindContentPatternsTool::class);
     }
 }

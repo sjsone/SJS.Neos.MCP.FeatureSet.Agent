@@ -32,9 +32,9 @@ class FindContentPatternsTool extends Tool implements ToolConstructor
         parent::__construct(
             name: 'find_content_patterns',
             description: 'Analyze how a given NodeType is used across the site: '
-                . 'common parent NodeTypes, typical property values, and usage count. '
-                . 'Useful for understanding conventions before creating new content. '
-                . 'For background, use get_context(\'node-types\').',
+            . 'common parent NodeTypes, typical property values and usage count. '
+            . 'Useful for understanding conventions before creating new content. '
+            . 'For background, use get_context(\'node-types\').',
             inputSchema: new ObjectSchema(properties: [
                 'nodeType' => (new StringSchema(
                     description: 'NodeType name to analyze, e.g. "Neos.Demo:Content.Hero"'
